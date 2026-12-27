@@ -1,6 +1,6 @@
 Overview of this project: Proximity detection with HC-SR04 and Arduino UNO. Data logging with the purpose of telemetry.
 
-Hardware and wiring involved: Arduino UNO, HC-SR04, 220R Resistor, DFPlayer Mini, Protoboard, MicroSD (for audio playback once the object enters a specific distance)
+Hardware and wiring involved: Arduino UNO, HC-SR04, 220R Resistor, DFPlayer Mini, Protoboard, 30mm Speaker, MicroSD (for audio playback once the object enters a specific distance)
 
 Current status of the project: **In Progress**
 
@@ -11,3 +11,4 @@ Current status of the project: **In Progress**
 
 12/26/2026
 -I bought M-F Dupont Jumper Cables to connect 11 in DIGITAL with DFPlayer Mini through the breadboard with the resistors I already pinned there. 
+-I pinned three more resistors on breadboard to come closer to 1k ohm
