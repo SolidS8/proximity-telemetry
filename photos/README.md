@@ -1,0 +1,33 @@
+<img width="4000" height="3000" alt="resistors_update" src="https://github.com/user-attachments/assets/d8330287-ba13-47b1-b7b2-ab99d2fafe00" />
+4 pins 220R ohm to reach 880R ohm (close to the 1k recommended)
+
+<img width="3000" height="4000" alt="change_in_pin" src="https://github.com/user-attachments/assets/12700cc0-0134-46fc-b5f9-8d4121b897b8" />
+Since 10 and 11 are free on DIGITAL, I will use SoftwareSerial(10, 11) to receive RX (what is sent from DFPlayer for data purposes) and TX (what DFPlayer should do) as arguments. I just found out software serial as a tool to simulate serial ports and will use it for the first time to make the task easier.
+Furthermore, since I want to test audio first, I will start with 11 by connecting the jumper close to where first resistor starts and use another jumper to connect where last resistor ends to DFPlayer Mini.
+I only have M/M Jumper cables from the Beginner Kit, so I will have to wait until I get Female-to-Male Jumper Cables that would allow me to smoothly connect between breadboard and DFPlayer Mini pin
+
+<img width="1256" height="1012" alt="Sketch_For_Sensor1" src="https://github.com/user-attachments/assets/3b6ec8ed-bffa-4466-adb2-946f0cfc246b" />
+Here is my first C++ code (since I am currently beginning with the language I asked for explanation on what should I put line by line on image search and Gemini)
+I understood that const int helps to create a constant integer (data type being integer that cannot be changed and therefore is read-only)
+  ->With that in mind, I declared trigPin = 9 and echoPin = 12 because I am already using 10 and 11 for DFPlayer Mini. These identifiers (trigPin and echoPin) help later in the code
+
+Regarding setup(): I learned that it only executes once to turn on or reset. I used Serial.begin(9600) to turn on the port to exchange data between my computer and the HC-SR04. 9600 (bits per second) is the communication speed here, and the Serial Monitor reads the data collected by the HC-SR04 sensor.
+
+pinMode(trigPin, OUTPUT) indicates that trig is used to send signals (Because TRIG is the input used by the HC-SR04 to send signals)
+pinMode(echoPin, INPUT) indicates that echo is used to receive the signals back (Because ECHO is the input used by the HC-SR04 to tell how long it took the sound pulse to bounce back)
+
+
+
+Regarding loop(): I learned that it is an infinite loop that, in this case, goes back to 13 everytime it finishes line 28.
+Between lines 13 and 18, the code sharpens the process the signal goes through. digitalWrite(trigPin, LOW) and delayMicroseconds(2) assign the pin 0V voltage and a baseline to wait in microseconds before sending the signal (which would switch trig)
+digitalWrite(trigPin, HIGH), delayMicroseconds(10), and digitalWrite(trigPin, LOW) assign the pin 5V (trig switches), a baseline to wait in microseconds, and finally 0V. This works to send the ultrasonic pulse of 10microseconds
+
+To measure echo and distance between lines 20 and 21, long is used to measure the time that Echo had to wait for a bounce back while on HIGH (echo turns on once the sensor sends out the ultrasonic ping). Since the microseconds can be of large digits, I found long to be the most appropriate data type
+float would convert the variable distance to centimeters storing decimals since duration is multiplied by the speed of sound in centimeters and dividing by 2 to account for the path of the echo
+
+
+<img width="4000" height="3000" alt="notes_four_pins_HCSR04" src="https://github.com/user-attachments/assets/32772a3d-4280-471b-ba9e-dd76889f5e74" />
+Finally, the last three lines output the distance on centimers to read on the Serial Monitor. With this code to test HC-SR04, I have learned basic things like how TRIG and ECHO should behave.
+After this, I will finally put the resistors to use by proceeding with the DFPlayer Mini
+
+
