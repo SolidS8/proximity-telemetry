@@ -1,8 +1,12 @@
-Overview of this project: Proximity detection with HC-SR04 and Arduino UNO. Data logging with the purpose of telemetry.
+# Proximity Telemetry
+## Overview of this project: 
+Proximity detection with HC-SR04 and Arduino UNO. Data logging with the purpose of telemetry.
 
-Hardware and wiring involved: Arduino UNO, HC-SR04, 220R Resistor, DFPlayer Mini, Protoboard, 30mm Speaker, MicroSD (for audio playback once the object enters a specific distance)
+## Hardware and wiring involved:
+Arduino UNO, HC-SR04, 220R Resistor, DFPlayer Mini, Protoboard, 30mm Speaker, MicroSD (for audio playback once the object enters a specific distance)
 
-Current status of the project: **In Progress**
+## Current status of the project: 
+**In Progress**
 
 12/18/2026
 -After installing Arduino IDE in my computer and testing the blink sketch to ensure the DFRduino UNO works, I pinned the HC-SR04 to the protoboard and linked jumper cables to the DFRduino UNO (5V with VCC, GND, TRIG, ECHO)
@@ -12,3 +16,7 @@ Current status of the project: **In Progress**
 12/26/2026
 -I bought M-F Dupont Jumper Cables to connect 11 in DIGITAL with DFPlayer Mini through the breadboard with the resistors I already pinned there. 
 -I pinned three more resistors on breadboard to come closer to 1k ohm
+
+12/28/2026
+-I am going to use the Dupont M-F jumper cables. For the first one I am going to pin Male to the digital pin 11 (which is going to be TX on SoftwareSerial) and for the second one I am going to pin Female to 10 (RX on SoftwareSerial).
+-Between using 0 and 1 (RX and TX) and using SoftwareSerial(10, 11), I chose software serial because I searched and found that software serial would help me to isolate the DFPlayer Mini from the USB signals. Also, Serial Monitor would help with troubleshutting in this case
