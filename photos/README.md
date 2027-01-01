@@ -48,7 +48,20 @@ For the speaker, I did cut and strip each wire so I could use two jumper F/M wir
 <img width="4000" height="3000" alt="JUMPERFFSINDFPLAYERMINI" src="https://github.com/user-attachments/assets/a1d616b5-af68-4887-9560-aaa3a87d8dda" />
 I connected them to SPK1 (Red one) and SPK2 (Black one) on DFPlayer Mini respectively.
 
+<img width="1917" height="1016" alt="Sketch_For_Audio1" src="https://github.com/user-attachments/assets/12345162-5821-4d1b-a2f2-d98013289f0a" />
+Here is the code to test audio:
+Lines 1-2 are used to create a library so that the virtual ports are created on 10 and 11 and the functions are prepared to command the DFPlayer Mini
+Lines 4-5 are used to make the 10 receive (From RX on Arduino to TX on module) and 11 send (From TX on Arduino to RX on module) and to create the "remote controller" (myDFPlayer) to give commands to the audio player
 
+For setup():
+Serial.begin(9600) opens the Serial Monitor to 9600 baud to read diagnostic messages.
+mySerial.begin(9600) begines the communication with DFPlayer Mini on 9600 baud.
+The if statement makes sure to address the case where the module does not respond appropriately through ! and outputs on screen through Serial.println. while (true) freezes the program on that empty loop to stop giving orders given that the module did not start in the first place
+myDFPlayer.volume(20) sets the volume to 20 on an allowed range from 0 to 30.
+myDFPlayer.play(1) asks the module to play the file 0001.mp3 specifically
+
+For loop():
+It is empty because, unlike the sensor, the output should only play one time
 
 
 
