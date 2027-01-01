@@ -30,4 +30,27 @@ float would convert the variable distance to centimeters storing decimals since 
 Finally, the last three lines output the distance on centimers to read on the Serial Monitor. With this code to test HC-SR04, I have learned basic things like how TRIG and ECHO should behave.
 After this, I will finally put the resistors to use by proceeding with the DFPlayer Mini
 
+<img width="2160" height="3840" alt="TX RX" src="https://github.com/user-attachments/assets/d6f064bf-ce3a-4679-9512-6321948ae95c" />
+Today, I pinned RX and TX. As I figured what practice was best for each, I realized that a 1k ohm resistor was a better fit for TX so I used a white Jumper M/M wire to pin from DIGITAL 11 (TX on Arduino) on the DFRobot DFRduino UNO to the breadboard where I established the circuit through the resistor. Then, I used a green Jumper F/M wire to link from the resistor to the DFPlayer Mini header corresponding to RX.
+For RX on Arduino, I simply used a Yellow F/M to directly link the DFRduino UNO to the TX header DFPlayer Mini.
+Furthermore, I moved the Jumper Wire that I used for VCC (HC-SR04) / 5V (DFRduino UNO) to a column on the breadboard so the connection could be shared between the DFRduino's 5V, HC-SR04's VCC, and DFPlayer Mini's VCC 
+  -> The three red jumper M/M cables represent each link to the corresponding device
+
+<img width="2160" height="3840" alt="GND VCC" src="https://github.com/user-attachments/assets/ea9054af-2c8a-428b-9b92-b04744021a1e" />
+I used the other GND on DFRduino UNO to link a jumper F/M wire to the GND on DFPlayer Mini header. Moreover, the red cable besides the green and yellow represents the VCC cable
+
+<img width="3000" height="4000" alt="READYFORSPEAKER" src="https://github.com/user-attachments/assets/1da0ca29-bd20-4c26-905d-8716c4401120" />
+Here I have the 8ohm Speaker ready
+
+<img width="3000" height="4000" alt="DONEWITHSPEAKERCOPPER" src="https://github.com/user-attachments/assets/946ad100-1877-4a5c-8bf5-71a3d56dea05" />
+For the speaker, I did cut and strip each wire so I could use two jumper F/M wires and wrap the connection in tape to ensure the copper ends of the wires do not end up exposed.
+
+<img width="4000" height="3000" alt="JUMPERFFSINDFPLAYERMINI" src="https://github.com/user-attachments/assets/a1d616b5-af68-4887-9560-aaa3a87d8dda" />
+I connected them to SPK1 (Red one) and SPK2 (Black one) on DFPlayer Mini respectively.
+
+
+
+
+
+
 
